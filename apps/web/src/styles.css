@@ -709,3 +709,16 @@ button {
 .menu .muted a {
   color: var(--ink-soft);
 }
+
+/* 押した感触（全アプリ共通の「触ったらすぐ反応」2026-12-28）。scale は transform と重ならない */
+button, [role="button"], a.btn, a.button {
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.12s ease, filter 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+button:active:not(:disabled), [role="button"]:active, a.btn:active, a.button:active {
+  scale: 0.97;
+  filter: brightness(0.95);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled), [role="button"]:active, a.btn:active, a.button:active { scale: 1; }
+}
